@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-who-gho-indicators"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "WHO Global Health Observatory indicator subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-who-gho-indicators"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "who.gho_indicator/list",
+  "who.gho_indicator/get",
+  "who.gho_indicator/schema",
+  "health/check",
+]
+subject_kinds = ["who.gho_indicator"]
+
+[[env]]
+key = "WHO_GHO_INDICATOR_QUERY"
+description = "Optional WHO GHO indicator-name search. Defaults to Life."
+required = false
+
+[[env]]
+key = "WHO_GHO_LANGUAGE"
+description = "Optional WHO GHO language filter. Defaults to EN."
+required = false
+
+[[env]]
+key = "WHO_GHO_CODE_PREFIX"
+description = "Optional local indicator-code prefix filter applied after fetch."
+required = false
+
+[[env]]
+key = "WHO_GHO_API_URL"
+description = "Optional WHO GHO OData API base URL. Defaults to https://ghoapi.azureedge.net/api."
+required = false
+
+[[env]]
+key = "WHO_GHO_LOCAL_QUERY"
+description = "Optional local text query applied to WHO GHO indicators after fetch."
+required = false
+
+[[env]]
+key = "WHO_GHO_LIMIT"
+description = "Optional maximum indicator count from 1 to 250. Defaults to 50."
+required = false
